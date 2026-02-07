@@ -1,7 +1,7 @@
 # MyAttendance
 Author: Devika Singh
 
-Link to working demo: https://my-attendance-1--DevikaSingh1.replit.app 
+Link to working demo: https://my-attendance-1--DevikaSingh1.replit.app  
 Demo UserName: User1  
 Demo Password: dkNhJqixYVw5MAy  
 
