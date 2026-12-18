@@ -23,11 +23,12 @@ def register(request):
     if request.method == "POST":
         form = UserRegistrationForm(request.POST)
         if form.is_valid():
-            form.save()
-            username = form.cleaned_data.get('username')
-            password=form.cleaned_data['password1']
-            messages.success(request, f'Hi {username}, your account has been successfully created.')
-            new_user = authenticate(username, password,)
+            new_user = form.save()
+            messages.success(
+                request,
+                f'Hi {new_user.username}, your account has been successfully created.'
+            )
+
             login(request, new_user)
             return redirect('home')
     else:
@@ -60,15 +61,16 @@ def details(request, cid):
     tot_NA_classes = request.user.classes.all().filter(cid=cid, attendance_status='N/A').count()
     if tot_NA_classes == tot_classes:
         tot_classes = 0
-        att_classes = request.user.classes.all().filter(
-        cid=cid, attendance_status='YES').count()
-        if tot_classes != 0:
-            percentage = att_classes * 100 / tot_classes
-        else:
-            percentage = 0
+
+    att_classes = request.user.classes.all().filter(
+    cid=cid, attendance_status='YES').count()
+    if tot_classes != 0:
+        percentage = att_classes * 100 / tot_classes
+    else:
+        percentage = 0
     context = {
         'isStatsActive':'text-white',
-            'classes': request.user.classes.filter(cid=cid).values(),
+            'classes': request.user.classes.filter(cid=cid).values().order_by('date'),
         'cid':cid,
         'tot_classes':tot_classes,
         'att_classes':att_classes,

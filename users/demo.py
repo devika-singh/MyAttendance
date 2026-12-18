@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import timedelta, date
 from django.utils import timezone
 from .models import Class
 from django.contrib.auth import get_user_model
@@ -7,13 +7,19 @@ from django.utils import timezone
 
 def populate_demo_data(user):
     subjects = {
-        "CS343": ("OS", "YYYYNYYYYY"),
-        "CS341": ("Networks", "YYNYNYNYYN"),
-        "CS528": ("HPC", "YYYYYYYYYY"),
-        "CS245": ("DBMS", "YNYNYNNYNN"),
+        "CS341": ("Networks", "YYNYNANYYN"),
+        "CS342": ("CN Lab", "YYYYYYYYYY"),
+        "CS343": ("OS", "YYYYNYYAYY"),
+        "CS344": ("OS Lab", "YYYYYNYYYY"),
     }
 
-    today = timezone.localdate()
+    start_dates = {
+        "CS341": date(2023, 8, 7),
+        "CS342": date(2023, 8, 8),
+        "CS343": date(2023, 8, 9),
+        "CS344": date(2023, 8, 10),
+    }
+
     records = []
 
     for cid, (code, attendance) in subjects.items():
@@ -21,10 +27,10 @@ def populate_demo_data(user):
             records.append(
                 Class(
                     user=user,
-                    date=today - timedelta(days=10-i),
+                    date=start_dates[cid] + timedelta(weeks=i),
                     cid=cid,
                     code=code,
-                    attendance_status="YES" if status == "Y" else "NO"
+                    attendance_status="YES" if status == "Y" else "NO" if status == "N" else "N/A"
                 )
             )
 

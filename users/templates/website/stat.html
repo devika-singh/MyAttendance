@@ -27,9 +27,9 @@
     <tr>
     <th scope="row">{{ x.date }}</th>
     <td>{{ x.code }}</td>
-	{% if attendance_status == "YES" %}
+	{% if x.attendance_status == "YES" %}
 	    <td class="table-success">{{ x.attendance_status }}</td>
-	{% elif attendance_status == "NO" %}
+	{% elif x.attendance_status == "NO" %}
 	    <td class="table-danger">{{ x.attendance_status }}</td>
 	{% else %}
 	    <td class="table-secondary">{{ x.attendance_status }}</td>
