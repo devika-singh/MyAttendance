@@ -51,7 +51,12 @@
         <a class="nav-link {{ isProfileActive }}" href="/profile">Profile</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="/logout">Log Out</a>
+        <form method="POST" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="nav-link bg-transparent border-0">
+            Log Out
+          </button>
+        </form>
       </li>
       {% else %}
       <li class="nav-item">

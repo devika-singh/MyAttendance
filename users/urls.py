@@ -12,4 +12,6 @@ urlpatterns = [
     path('records/<str:cid>', views.details, name='details'),
     path('input-form', views.input, name='input form'),
     path('delete', views.deleteData, name='delete all data'),
+    path('demo/', views.start_demo, name='start_demo'),
+    path('demo/reset/', views.reset_demo, name='reset_demo'),
 ]

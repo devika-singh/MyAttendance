@@ -10,7 +10,7 @@ Django
 
 # Extra Packages
 crispy-forms
-bootstrap5
+django_bootstrap5
 
 # Features:
 ## Home page (not logged in)

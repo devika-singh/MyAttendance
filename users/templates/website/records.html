@@ -21,11 +21,11 @@
   {% for x in classes %}
     <tr>
     <th scope="row">{{ x.date }}</th>
-    <td><a href="{{ x.cid }}">{{ x.cid }}</a></td>
+    <td><a href="{% url 'details' x.cid %}">{{ x.cid }}</a></td>
     <td>{{ x.code }}</td>
-	{% if attendance_status == "YES" %}
+	{% if x.attendance_status == "YES" %}
 	    <td class="table-success">{{ x.attendance_status }}</td>
-	{% elif attendance_status == "NO" %}
+	{% elif x.attendance_status == "NO" %}
 	    <td class="table-danger">{{ x.attendance_status }}</td>
 	{% else %}
 	    <td class="table-secondary">{{ x.attendance_status }}</td>
@@ -39,6 +39,19 @@
   <h1 class="text-info">Oops!</h1>
   <h4 class="text-muted">No Previous Records</h4>
           <a class="text-white text-decoration-none" href="{% url 'input form' %}"><button class="btn btn-secondary"> Enter Records</button></a>
+</div>
+{% endif %}
+{% if request.session.is_demo %}
+<div class="alert alert-info">
+    You are using a temporary demo account.
+    Feel free to add or delete attendance records.
+
+    <form method="POST" action="{% url 'reset_demo' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-outline-primary">
+            Reset Demo Data
+        </button>
+    </form>
 </div>
 {% endif %}
 {% endblock %}
