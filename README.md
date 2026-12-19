@@ -1,9 +1,16 @@
 # MyAttendance
 Author: Devika Singh
 
-Link to working demo: https://my-attendance-1--DevikaSingh1.replit.app  
-Demo UserName: User1  
-Demo Password: dkNhJqixYVw5MAy  
+Link to working demo: 
+
+# Try the Demo
+
+Click **Try Demo** on the homepage to explore the application without creating an account. Each demo session comes with its own temporary account and sample attendance records.
+
+- **Reset Demo Data:** Restore the original sample records using the button at the bottom of the Records page.
+- **Start a New Semester:** To delete all attendance records, enter your username on the confirmation page. For convenience, the automatically generated username is displayed on this page in demo mode only.
+
+Demo sessions expire after one hour. Any changes you make are isolated to your session.
 
 # Tech Stack
 Django
