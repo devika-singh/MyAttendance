@@ -81,7 +81,6 @@ def details(request, cid):
   }
     return HttpResponse(template.render(context, request))
 
-
 @login_required()
 def input(request):
   template = loader.get_template('website/inputForm.html')
@@ -97,8 +96,8 @@ def input(request):
         if duplicate == 0:
               member.save()
         return redirect ('/input-form')
-      
-  form = InputForm()
+  else:
+    form = InputForm()
   context = {
         'form':form,
         'isInputActive':'text-white'
